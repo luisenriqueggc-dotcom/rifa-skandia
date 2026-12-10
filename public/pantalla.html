@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Que gire la suerte · Pantalla</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/screen.js"></script>
+</head>
+<body class="event">
+  <main class="centered login" id="gate">
+    <form id="login" class="card">
+      <p class="eyebrow">Electric Night · Skandia</p>
+      <h1>Pantalla<br><em>de la rifa</em></h1>
+      <label>Clave de proyección <input name="key" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">Abrir pantalla</button>
+      <p class="fine" role="status" id="login-status"></p>
+    </form>
+  </main>
+  <main class="stage" id="stage" hidden>
+    <header class="stage-head">
+      <span class="eyebrow">Electric Night <span class="separator">/</span> Skandia</span>
+      <button id="fullscreen" class="outline" type="button">Pantalla completa</button>
+    </header>
+    <section class="stage-body">
+      <div class="stage-copy" aria-live="polite">
+        <p id="stage-tag" class="eyebrow"></p>
+        <h1 id="stage-title"></h1>
+        <p id="stage-prize"></p>
+        <p id="stage-note"></p>
+      </div>
+      <div class="deck">
+        <div class="halo"></div>
+        <span id="winner-marker" aria-hidden="true" hidden></span>
+        <div class="disk" id="disk">
+          <img src="/assets/vinilo.webp" alt="Vinilo Electric Night by Skandia">
+          <canvas id="names" width="1100" height="1100" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+    <footer class="stage-foot">
+      <span id="count"></span>
+      <span id="ticker" aria-hidden="true"></span>
+      <span id="signal" role="status"></span>
+    </footer>
+    <div id="confetti" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

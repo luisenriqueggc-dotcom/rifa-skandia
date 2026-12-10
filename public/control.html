@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de la rifa · Electric Night</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/control.js"></script>
+</head>
+<body class="event">
+  <main class="centered login" id="gate">
+    <form id="login" class="card">
+      <p class="eyebrow">Electric Night · Skandia</p>
+      <h1>Control<br><em>de la rifa</em></h1>
+      <label>Clave del anfitrión <input name="key" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">Entrar al panel</button>
+      <p class="fine" role="status" id="login-status"></p>
+    </form>
+  </main>
+  <main class="control" id="control" hidden>
+    <header class="control-head">
+      <div><p class="eyebrow">Electric Night · Skandia</p><h1>Control de <em>la rifa</em></h1></div>
+      <a class="button outline" href="/pantalla" target="_blank" rel="noopener">Abrir proyección ↗</a>
+    </header>
+    <p id="network" class="fine" role="status"></p>
+    <div class="control-grid">
+      <section class="panel live">
+        <p class="eyebrow">En pantalla</p>
+        <h2 id="live-title">La rifa de la noche</h2>
+        <p id="live-detail"></p>
+        <label id="prize-select">Premio para anunciar <select id="next-prize"></select></label>
+        <label id="none-label" class="check" hidden><input type="checkbox" id="none-special"> Confirmo que todavía no hay pulseras del grupo invitado.</label>
+        <div id="commands" class="actions"></div>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section class="panel">
+        <p class="eyebrow">Registro</p>
+        <h2 id="people-count">0 personas</h2>
+        <p id="reg-state"></p>
+        <div class="actions">
+          <button id="toggle" class="outline" type="button"></button>
+          <a class="button outline" href="/api/raffle?op=csv">Registros CSV</a>
+          <a class="button outline" href="/api/raffle?op=csv&amp;type=results">Resultados CSV</a>
+        </div>
+        <details><summary>Ver pulseras registradas</summary><ul id="people"></ul></details>
+      </section>
+      <section class="panel">
+        <details id="setup">
+          <summary>Configurar los 16 premios</summary>
+          <form id="prize-form">
+            <p class="fine">Captura los 15 premios generales y el premio para el grupo invitado en el orden que prefieras. Podrás seleccionar cualquiera de los pendientes.</p>
+            <div id="prizes" class="prize-form"></div>
+            <label>¿Cuál es el premio del grupo invitado? <select id="special-prize"></select></label>
+            <button class="primary">Guardar premios</button>
+          </form>
+        </details>
+        <details id="roster">
+          <summary>Pulseras del grupo invitado</summary>
+          <form id="roster-form">
+            <label>Pulseras de las personas presentes <textarea id="roster-bands" rows="3" placeholder="Una por línea o separadas por comas"></textarea></label>
+            <p class="fine">Registra primero a las personas en el formulario de entrada. Verifica con tu lista qué pulsera corresponde a cada invitado. Este grupo participa solo por su premio.</p>
+            <button class="primary">Guardar pulseras</button>
+          </form>
+        </details>
+      </section>
+      <section class="panel">
+        <p class="eyebrow">Resultados</p>
+        <h2 id="award-count">0 de 16 entregados</h2>
+        <ol id="history"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
